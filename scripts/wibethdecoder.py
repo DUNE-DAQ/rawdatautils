@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import rawdatafilelibs
+import daqdatafilelibs
 
 import daqdataformats
 import detdataformats
@@ -29,7 +29,7 @@ def main(filenames, nrecords, nskip, channel_map, print_headers, print_adc_stats
 
     for filename in filenames:
     
-        h5_file = rawdatafilelibs.open(filename)
+        h5_file = daqdatafilelibs.open(filename)
 
         records = h5_file.get_all_record_ids()
 
@@ -75,7 +75,7 @@ def main(filenames, nrecords, nskip, channel_map, print_headers, print_adc_stats
                 if not quiet:
                     print(f'\tProcessing subdetector {det_name}, crate {det_crate}, slot {det_slot}, link {det_link}')
 
-                frag = h5_file.get_frag(r,h5_file.geo_id_map.get_source_ids(geo_id)[0])
+                frag = h5_file.get_frag(r,daqdatafilelibs.get_source_ids(h5_file.geo_id_map, geo_id)[0])
                 frag_hdr = frag.get_header()
                 frag_type = frag.get_fragment_type()
                 frag_ts = frag.get_trigger_timestamp()
@@ -148,7 +148,7 @@ def main(filenames, nrecords, nskip, channel_map, print_headers, print_adc_stats
 
             if check_timestamps:
                 def source_id_of(gid):
-                    return h5_file.geo_id_map.get_source_ids(detdataformats.GeoID.decode(gid))[0]
+                    return daqdatafilelibs.get_source_ids(h5_file.geo_id_map, detdataformats.GeoID.decode(gid))[0]
                 timestamps_frame0 = np.array([ fddetdataformats.WIBEthFrame(h5_file.get_frag(r,source_id_of(gid)).get_data()).get_timestamp() for gid in wib_geo_ids ])
                 timestamps_frame0_diff = timestamps_frame0 - timestamps_frame0[0]
 

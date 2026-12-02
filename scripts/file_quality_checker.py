@@ -10,7 +10,7 @@ sys.exit(1)
 
 ####################################################################################################
 
-import rawdatafilelibs
+import daqdatafilelibs
 
 import detchannelmaps
 import daqdataformats
@@ -47,7 +47,7 @@ https://dune-daq-sw.readthedocs.io/en/latest/packages/rawdatautils/
             sys.exit(f"ERROR: file \"{filename}\" doesn't appear to exist")
 
         try:
-            h5file = rawdatafilelibs.open(filename)
+            h5file = daqdatafilelibs.open(filename)
         except:
             print(traceback.format_exc())
             sys.exit(f"ERROR: file \"{filename}\" couldn't be opened; is it an HDF5 file?")

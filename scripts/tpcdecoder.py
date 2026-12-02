@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import rawdatafilelibs
+import daqdatafilelibs
 
 import daqdataformats
 import detdataformats
@@ -26,7 +26,7 @@ import numpy as np
 def main(filename, nrecords, nskip, print_adc_stats, print_wvfm_samples, det, channel_map):
 
     #get the file
-    h5_file = rawdatafilelibs.open(filename)
+    h5_file = daqdatafilelibs.open(filename)
 
     #get the run number and operational environment out of the file metadata
     run_number = h5_file.metadata.run_number
@@ -109,7 +109,7 @@ def main(filename, nrecords, nskip, print_adc_stats, print_wvfm_samples, det, ch
                       f'stream {det_stream}')
 
                 #get the fragment
-                frag = h5_file.get_frag(r,h5_file.geo_id_map.get_source_ids(geo_id)[0])
+                frag = h5_file.get_frag(r,daqdatafilelibs.get_source_ids(h5_file.geo_id_map, geo_id)[0])
 
                 unpacker = rawdatautils.unpack.utils.FragmentUnpacker()
                 frag_header = unpacker.get_frh_data(frag)[0]

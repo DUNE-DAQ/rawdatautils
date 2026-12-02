@@ -9,7 +9,7 @@ Description: Script checks PDS data and prints some of the ADC stats.
 """
 
 
-import rawdatafilelibs
+import daqdatafilelibs
 
 import daqdataformats
 import detdataformats
@@ -77,7 +77,7 @@ def print_links(pds_geo_ids):
 
 def main(filename, det, nrecords, nskip, channel_map, adc_stats, print_wvfm_samples, print_tp_info):
 
-    h5_file   = rawdatafilelibs.open(filename)
+    h5_file   = daqdatafilelibs.open(filename)
     records   = h5_file.get_all_record_ids()
 
     if nskip > len(records):
@@ -129,7 +129,7 @@ def main(filename, det, nrecords, nskip, channel_map, adc_stats, print_wvfm_samp
                   f'slot {det_slot}, '
                   f'stream {det_stream}')
 
-            frag     = h5_file.get_frag(r,h5_file.geo_id_map.get_source_ids(geo_id)[0])
+            frag     = h5_file.get_frag(r,daqdatafilelibs.get_source_ids(h5_file.geo_id_map, geo_id)[0])
             fragType = frag.get_header().fragment_type
             fragType_string = daqdataformats.fragment_type_to_string(daqdataformats.FragmentType(fragType))
 

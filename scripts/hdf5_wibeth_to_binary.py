@@ -9,7 +9,7 @@ Description: Python script to write WIB2 frames from DUNE-DAQ HDF5 files to bina
 
 import argparse
 
-import rawdatafilelibs
+import daqdatafilelibs
 import daqdataformats
 import fddetdataformats
 
@@ -34,7 +34,7 @@ def wib_source_ids(h5file, record_id):
 
 
 def main(args):
-    h5file = rawdatafilelibs.open(args.file_name)
+    h5file = daqdatafilelibs.open(args.file_name)
 
     records = h5file.get_all_record_ids()
     total_records = len(records)

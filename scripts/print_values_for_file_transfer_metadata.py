@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 from datetime import datetime
-import rawdatafilelibs
+import daqdatafilelibs
 
 import click
 import sys
@@ -12,7 +12,7 @@ import time
 
 def main(filename):
 
-    h5_file = rawdatafilelibs.open(filename)
+    h5_file = daqdatafilelibs.open(filename)
     metadata = h5_file.metadata
 
     # Timestamps are in ms; 0 means the file lacks the value, which must fail so the file isn't used.

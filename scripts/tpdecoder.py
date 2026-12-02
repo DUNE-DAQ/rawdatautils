@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-import rawdatafilelibs
+import daqdatafilelibs
 
 import daqdataformats
 import trgdataformats
@@ -24,7 +24,7 @@ def main(filenames, nrecords, nskip, channel_map):
     for filename in filenames:
 
         
-        h5_file = rawdatafilelibs.open(filename)
+        h5_file = daqdatafilelibs.open(filename)
         records = h5_file.get_all_record_ids()
         
         if nskip > len(records):
